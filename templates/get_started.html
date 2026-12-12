@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CarboMetric</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/get_started.css') }}">
+</head>
+<body>
+  <header>
+    <div class="logo">CarboMetric</div>
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">Reports</a>
+      <a href="#">Help</a>
+    </nav>
+    <div class="search-box">
+      <input type="text" placeholder="Search..."/>
+    </div>
+  </header>
+
+  <main>
+    <h1>CARBO METRIC</h1>
+    <p>Track. Reduce. Certify. Your <span>Carbon Footprint Made Easy.</span></p>
+    <button id="getStartedBtn">GET STARTED</button>
+  </main>
+
+  <!-- Login/Signup Popup -->
+  <div class="popup-container" id="popupContainer">
+    <div class="popup">
+      <div id="loginForm" class="form-box">
+        <h2>Login</h2>
+        <input type="text" placeholder="Enter Username" />
+        <input type="password" placeholder="Enter Password" />
+        <button class="popup-btn" id="loginBtn">Login</button>
+        <a href="#" class="forgot">Forgot password?</a>
+        <p>Don't have an account? <a href="#" id="toSignup">Signup</a></p>
+      </div>
+      <div id="signupForm" class="form-box hidden">
+        <h2>Signup</h2>
+        <input type="text" placeholder="Create Username" />
+        <input type="password" placeholder="Create Password" />
+        <button class="popup-btn" id="signupBtn">Signup</button>
+        <p>Already have an account? <a href="#" id="toLogin">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

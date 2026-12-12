@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CarbonTrack Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dash.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-top">
+      <h2>🌿 CarboMetric</h2>
+      <nav>
+        <a href="{{ url_for('dash') }}">📊 Dashboard</a>
+        <a href="{{ url_for('leaderboard') }}">🏆 Leaderboard</a>
+        <a href="{{ url_for('chatbot') }}">🤖 AI Assistance</a>
+        <a href="{{ url_for('scan') }}">📷 Scan Bill</a>
+        <a href="{{ url_for('dashboard') }}">👛 Carbon Wallet</a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <p>🌍 Keep reducing!</p>
+    </div>
+  </div>
+
+  <main>
+    <h1 class="fade">Dashboard</h1>
+    <p class="fade">Analyze your carbon footprint by category</p>
+
+    <div class="cards fade">
+      <div class="card red">
+        <h3>🚗 Transport</h3>
+        <p><strong>0.8 tons</strong><br /><span>-12% vs last month</span></p>
+      </div>
+      <div class="card orange">
+        <h3>🍔 Food</h3>
+        <p><strong>0.6 tons</strong><br /><span>-12% vs last month</span></p>
+      </div>
+      <div class="card yellow">
+        <h3>⚡ Electricity</h3>
+        <p><strong>0.7 tons</strong><br /><span>-12% vs last month</span></p>
+      </div>
+      <div class="card green">
+        <h3>🛒 E-commerce</h3>
+        <p><strong>0.3 tons</strong><br /><span>-12% vs last month</span></p>
+      </div>
+    </div>
+
+    <div class="charts fade">
+      <div class="chart glass">
+        <h3>📊 Category Breakdown</h3>
+        <canvas id="pieChart"></canvas>
+      </div>
+      <div class="chart glass">
+        <h3>📈 Category Comparison</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+
+    <div class="line-chart glass fade">
+      <h3>📉 Monthly Emissions Trend</h3>
+      <canvas id="emissionChart"></canvas>
+    </div>
+
+    <div class="summary glass fade">
+      <h3>📌 Summary Statistics</h3>
+      <div class="summary-stats">
+        <div><strong>2.4</strong><br />Tons CO₂ / Month</div>
+        <div class="green"><strong>-15%</strong><br />Reduction</div>
+        <div class="green"><strong>87%</strong><br />Towards Goal</div>
+      </div>
+    </div>
+    
+  </main>
+
+  <script src="{{ url_for('static', filename='js/dash.js') }}"></script>
+</body>
+</html>

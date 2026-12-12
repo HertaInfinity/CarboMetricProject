@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carbonify</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>🌿 CarboMetric</h2>
+      <p>Reduce your footprint</p>
+      <nav>
+        <ul>
+          <li>📘 <a href="{{ url_for('dashboard') }}">Carbon Wallet</a></li>
+          <li>📊 <a href="{{ url_for('dash') }}">Dashboard</a></li>
+          <li>📷 <a href="{{ url_for('scan') }}">Scan Bill</a></li>
+          <li>🏆 <a href="{{ url_for('leaderboard') }}">Leaderboard</a></li>
+          <li>🤖 <a href="{{ url_for('chatbot') }}">AI Assistant</a></li>
+        </ul>
+      </nav>
+    </aside>
+    
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+      <header>
+        <h1>Carbon Wallet</h1>
+        <p>Track your environmental impact</p>
+        <button class="leaf-icon">🌱</button>
+      </header>
+
+      <!-- Current Balance -->
+      <section class="balance-card">
+        <h3>Current Balance <span class="tag">This Month</span></h3>
+        <p>{{ emission }} kg CO₂</p>
+
+        <p class="reduction">↓ 14.3% reduction from last month</p>
+        <div class="details">
+          <div>Last Month<br /><strong>650</strong></div>
+          <div>Goal<br /><strong>600</strong></div>
+          <div>Annual Target<br /><strong>625</strong></div>
+        </div>
+      </section>
+
+      <!-- Monthly Goal Progress -->
+      <!-- 🌿 Carbon Wallet Box -->
+<div class="box" style="flex: 1; min-width: 250px;">
+  <h3>Carbon Wallet</h3>
+  <span>Your points : {{ points }}</span><br>
+  <span>Your emission: {{ emission }}</span> kg
+
+
+</div>
+
+
+
+      <!-- Recent Activity -->
+      <section class="recent-activity">
+        <h3>🗓️ Recent Activity</h3>
+
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="icon">🚗</span>
+            <span class="label">Transport</span>
+            <span class="time">Today</span>
+            <span class="value up">0.2 tons 🔺</span>
+          </div>
+          <div class="activity-item">
+            <span class="icon">🍽️</span>
+            <span class="label">Food</span>
+            <span class="time">Yesterday</span>
+            <span class="value down">0.15 tons 🔻</span>
+          </div>
+          <div class="activity-item">
+            <span class="icon">⚡</span>
+            <span class="label">Electricity</span>
+            <span class="time">2 days ago</span>
+            <span class="value up">0.3 tons 🔺</span>
+          </div>
+          <div class="activity-item">
+            <span class="icon">📦</span>
+            <span class="label">E-commerce</span>
+            <span class="time">3 days ago</span>
+            <span class="value down">0.1 tons 🔻</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section class="achievements">
+        <h3>🏅 Achievements</h3>
+        <div class="badges">
+          <div class="badge eco">
+            <strong>🌱 Eco Warrior</strong><br />
+            <small>Reduce by 20%</small>
+          </div>
+          <div class="badge goal">
+            <strong>🎯 Goal Achiever</strong><br />
+            <small>Meet monthly target</small>
+          </div>
+        </div>
+      </section>
+      
+
+<!-- 📝 Recent Activity Box -->
+<div class="box" style="flex: 2; min-width: 250px;">
+  <h3>Recent Activity</h3>
+  <ul id="activity-list"></ul>
+
+  <!-- Add Activity Dropdown -->
+   <!-- 📌 Simple Form to submit selected activity -->
+<form action="/add-points" method="post">
+  <select name="activity" required>
+    <option value="">-- Select Activity --</option>
+    <option value="Used Bicycle">Used Bicycle (+15 pts)</option>
+    <option value="Planted Tree">Planted Tree (+20 pts)</option>
+    <option value="Avoided Plastic">Avoided Plastic (+10 pts)</option>
+    <option value="Carpool Ride">Carpool Ride (+12 pts)</option>
+    <option value="Recycled Waste">Recycled Waste (+8 pts)</option>
+    <option value="Used Public Transport">Used Public Transport (+14 pts)</option>
+  </select>
+  <button type="submit">Add</button>
+</form>
+
+</div>
+
+    </main>
+  </div>
+
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+body {
+  margin: 0;
+  background-color: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  align-items: center;
+  background: black;
+}
+
+.logo {
+  color: limegreen;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex: 1;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.search-box input {
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+main {
+  margin-top: 100px;
+}
+
+main h1 {
+  font-size: 48px;
+  color: limegreen;
+  text-shadow: 0 0 10px limegreen;
+}
+
+main p {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+main span {
+  color: #00f6ff;
+  font-weight: bold;
+}
+
+#getStartedBtn {
+  padding: 12px 24px;
+  background-color: orange;
+  border: none;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* Popup Styles */
+.popup-container {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.popup {
+  background: #111;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px limegreen;
+  width: 300px;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-box h2 {
+  color: limegreen;
+  margin-bottom: 15px;
+}
+
+.form-box input {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #444;
+  border-radius: 5px;
+  background: #222;
+  color: white;
+}
+
+.popup-btn {
+  padding: 10px;
+  background: limegreen;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.forgot {
+  font-size: 12px;
+  color: #ccc;
+  margin-top: 8px;
+}
+
+.form-box p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.form-box a {
+  color: violet;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}

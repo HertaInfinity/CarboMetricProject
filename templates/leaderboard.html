@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Leaderboard - CarbonTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/leaderboard.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="logo">🌿 <span class="green">Carbon</span>Metric</div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('dashboard') }}">📄 Carbon Wallet</a></li>
+        <li><a href="{{ url_for('dash') }}">📊 Dashboard</a></li>
+        <li><a href="{{ url_for('scan') }}">📷 Scan Bill</a></li>
+        <li><a href="{{ url_for('leaderboard') }}" class="active">🏆 Leaderboard</a></li>
+        <li><a href="{{ url_for('chatbot') }}">🤖 AI Assistant</a></li>
+      </ul>
+      <div class="footer">🟢 Keep reducing!</div>
+    </aside>
+
+    <main class="main-content">
+      <h1 class="page-title">🌍 Global Leaderboard</h1>
+      <p class="description">Track your challenge ranking and global position</p>
+
+      <section class="challenge-box">
+        <h2>🚀 Current Challenge: “Reduce 20% Emissions in 10 Days”</h2>
+        <p class="timer">⏳ Time Left: <span id="challenge-timer">Loading...</span></p>
+        <p class="rank-info">Your Current Rank: <strong>#8</strong> (Carbon Points: <strong>420</strong>)</p>
+      </section>
+
+      <section class="leaderboard">
+        <h3>🔝 Top Participants</h3>
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>User</th>
+              <th>Points</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="user-list">
+            <tr><td>#1</td><td>Aisha</td><td>720</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#2</td><td>Rohan</td><td>690</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#3</td><td>Meena</td><td>660</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#4</td><td>Ali</td><td>630</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#5</td><td>You</td><td>420</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+          </tbody>
+        </table>
+
+        <button id="view-more-btn">View More</button>
+
+        <table id="more-users" class="leaderboard-table" style="display: none;">
+          <tbody>
+            <tr><td>#6</td><td>Nikhil</td><td>410</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#7</td><td>Zara</td><td>400</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#9</td><td>Diya</td><td>410</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#10</td><td>Yash</td><td>405</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#11</td><td>Priya</td><td>395</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#12</td><td>Aryan</td><td>390</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#13</td><td>Kavya</td><td>385</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#14</td><td>Harsh</td><td>380</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+            <tr><td>#15</td><td>Anika</td><td>375</td><td><button class="view-profile-btn">View Profile</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="upcoming">
+        <h3>📅 Upcoming Challenges</h3>
+        <ul class="upcoming-list">
+          <li><span>🌱 Plant 5 Trees Challenge - 21st July</span><button class="notify-btn">Notify Me</button></li>
+          <li><span>♻️ Zero Waste Week - 25th July</span><button class="notify-btn">Notify Me</button></li>
+          <li><span>🚴‍♂️ Cycle to Work Challenge - 1st August</span><button class="notify-btn">Notify Me</button></li>
+          <li><span>🔌 Power Down Hour - 5th August</span><button class="notify-btn">Notify Me</button></li>
+          <li><span>🧢 Plastic-Free Week - 10th August</span><button class="notify-btn">Notify Me</button></li>
+          <li><span>🛍️ Eco-Shopping Month - 20th August</span><button class="notify-btn">Notify Me</button></li>
+        </ul>
+      </section>
+      <h1>Live Challenge</h1>
+    <div class="live-challenge" id="liveChallengeContainer">
+      <div id="joinChallengeSection">
+        <p>🔥 Ongoing Challenge: "No Plastic Week"</p>
+        <button id="joinChallengeBtn">Join Challenge</button>
+      </div>
+    </div>
+
+    <div id="acceptedChallengeSection" class="hidden">
+      <h2>⏳ Active Challenge: No Plastic Week</h2>
+      <p>Time left: <span id="timeLeft">6d 12h 45m </span></p>
+      <p>Your Rank: 10</p>
+      <p>Your Points: 0</p>
+    </div>
+
+    <h1>Top Participants</h1>
+    <table class="leaderboard-table">
+      <tr><th>Rank</th><th>Name</th><th>Points</th><th>View</th></tr>
+      <tr><td>1</td><td>Priya Sharma</td><td>530</td><td><button>View</button></td></tr>
+      <tr><td>2</td><td>Ravi Kumar</td><td>490</td><td><button>View</button></td></tr>
+      <tr><td>3</td><td>Anjali Mehta</td><td>470</td><td><button>View</button></td></tr>
+    </table>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+</body>
+</html>

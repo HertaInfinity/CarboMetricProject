@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scan Receipt</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scan.css') }}">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">🌿 CarboMetric</div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Carbon Wallet</a>
+      <a href="{{ url_for('dash') }}">Dashboard</a>
+      <a href="{{ url_for('scan') }}" class="active">Scan Bill</a>
+      <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+      <a href="{{ url_for('chatbot') }}">🤖 AI Assistant</a>
+    </nav>
+    <div class="footer">🌍 Keep reducing!</div>
+  </div>
+
+  <div class="main">
+    <header>
+      <h1>Bill Scanner</h1>
+      <p class="subtitle">Scan receipts to track your carbon footprint</p>
+    </header>
+
+    <section class="scanner">
+      <h2>📷 Scan Receipt</h2>
+      <form id="uploadForm" action="{{ url_for('scan') }}" method="POST" enctype="multipart/form-data">
+        <div class="scan-box">
+          <input type="file" name="bill_image" id="bill_image" accept="image/*" required />
+          <br><br>
+          <button type="submit" class="scan-btn upload">📤 Upload Image</button>
+
+          <!-- SCAN INFO SHOWN ONLY WHEN SUBMITTED -->
+          <div class="scan-info" id="scanInfo" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Extracting emission data from receipt...</p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    {% if result %}
+    <section class="result">
+      <h2>🧾 Receipt Scan Result</h2>
+      <p><strong>Merchant:</strong> {{ result.merchant }}</p>
+      <p><strong>Category:</strong> {{ result.category }}</p>
+      <p><strong>Amount:</strong> ₹{{ result.amount }}</p>
+      <p><strong>CO₂ Emission:</strong> {{ result.emission }} kg CO2</p>
+    </section>
+    {% endif %}
+
+
+    <section class="transactions">
+  <h2>💵 Recent Transactions</h2>
+  {% if recent %}
+    {% for r in recent %}
+    <div class="transaction">
+      <div>
+        <strong>{{ r[0] }}</strong><br />
+        <span>{{ r[1] }} • {{ r[4] }}</span>
+      </div>
+      <div class="right">
+        <span class="amount">₹{{ r[2] }}</span>
+        <span class="co2">{{ r[3] }} tons CO₂</span>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p>No transactions yet.</p>
+  {% endif %}
+</section>
+
+  </div>
+  
+
+  <script>
+    document.getElementById("uploadForm").addEventListener("submit", function () {
+      document.getElementById("scanInfo").style.display = "flex";
+    });
+  </script>
+</body>
+</html>
